@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import pytest
@@ -12,6 +12,7 @@ from friday_engine.contracts import (
     SubjectKind,
     Verdict,
 )
+from friday_engine.storage import Database
 
 
 def _signal(**overrides: Any) -> Signal:
@@ -52,3 +53,9 @@ def make_signal() -> Callable[..., Signal]:
 @pytest.fixture
 def make_finding() -> Callable[..., Finding]:
     return _finding
+
+
+@pytest.fixture
+def db() -> Iterator[Database]:
+    with Database.in_memory() as database:
+        yield database
