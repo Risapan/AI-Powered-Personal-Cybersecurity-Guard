@@ -4,7 +4,15 @@ from uuid import uuid4
 
 import pytest
 
-from friday_engine.contracts import Confidence, Finding, Severity, UserFeedback, Verdict
+from friday_engine.contracts import (
+    Confidence,
+    Finding,
+    Severity,
+    Subject,
+    SubjectKind,
+    UserFeedback,
+    Verdict,
+)
 from friday_engine.storage import (
     AuditEvent,
     AuditLog,
@@ -155,3 +163,22 @@ def test_tampered_rows_are_reported(
         store.get(f.id)
     with pytest.raises(CorruptRecordError):
         store.recent()
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "http://a.example/'; DROP TABLE findings; --",
+        'http://a.example/" OR 1=1 --',
+        "http://a.example/%27%20OR%20%271%27=%271",
+        "http://a.example/\\x00?q",
+    ],
+)
+def test_sql_in_urls_is_stored_verbatim(
+    db: Database, make_finding: MakeFinding, value: str
+) -> None:
+    store = FindingStore(db)
+    f = make_finding(subject=Subject(kind=SubjectKind.URL, value_redacted=value))
+    store.save(f)
+    assert store.get(f.id).subject.value_redacted == value
+    assert store.count() == 1

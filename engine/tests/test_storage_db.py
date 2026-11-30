@@ -106,3 +106,17 @@ def test_sqlite_errors_become_storage_errors(db: Database) -> None:
 def test_strict_tables_reject_wrong_types(db: Database) -> None:
     with pytest.raises(StorageError), db.transaction() as conn:
         conn.execute("INSERT INTO settings (id, data) VALUES (1, x'00')")
+
+
+def test_locked_database_gives_a_clean_error(tmp_path: Path) -> None:
+    path = tmp_path / "friday.db"
+    with Database.open(path) as writer, Database.open(path, busy_timeout_ms=50) as other:
+        with (
+            writer.transaction(),
+            pytest.raises(StorageError, match="can't start a transaction"),
+            other.transaction(),
+        ):
+            pass
+        # Once the lock is released the second connection works normally.
+        with other.transaction():
+            pass

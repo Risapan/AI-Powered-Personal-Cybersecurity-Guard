@@ -35,24 +35,24 @@ class Database:
         self._conn = conn
 
     @classmethod
-    def open(cls, path: Path) -> Self:
+    def open(cls, path: Path, *, busy_timeout_ms: int = _BUSY_TIMEOUT_MS) -> Self:
         try:
             _secure_file(path)
         except OSError as exc:
             raise StorageError(f"can't create the database file: {exc}") from exc
-        return cls._connect(str(path), wal=True)
+        return cls._connect(str(path), wal=True, busy_timeout_ms=busy_timeout_ms)
 
     @classmethod
     def in_memory(cls) -> Self:
-        return cls._connect(":memory:", wal=False)
+        return cls._connect(":memory:", wal=False, busy_timeout_ms=0)
 
     @classmethod
-    def _connect(cls, target: str, *, wal: bool) -> Self:
+    def _connect(cls, target: str, *, wal: bool, busy_timeout_ms: int) -> Self:
         conn: sqlite3.Connection | None = None
         try:
             # isolation_level=None: no implicit transactions. Every write goes
             # through transaction() so it's clear where each one starts and ends.
-            conn = sqlite3.connect(target, isolation_level=None, timeout=_BUSY_TIMEOUT_MS / 1000)
+            conn = sqlite3.connect(target, isolation_level=None, timeout=busy_timeout_ms / 1000)
             conn.execute("PRAGMA foreign_keys = ON")
             # Deleted rows are overwritten with zeros, so "delete" really removes
             # the URL from the file instead of leaving it in free pages (T22).
