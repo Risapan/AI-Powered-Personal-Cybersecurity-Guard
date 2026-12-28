@@ -1,0 +1,278 @@
+:root {
+  --bg: #f6f7f5;
+  --card: #ffffff;
+  --text: #1d2523;
+  --muted: #56615e;
+  --line: #d9dedb;
+  --accent: #1f6f6b;
+  --on-accent: #ffffff;
+  --bad: #a3341f;
+  --bad-bg: #fbeae5;
+  --warn: #7a5200;
+  --warn-bg: #fbf1da;
+  --calm-bg: #e5f0ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141918;
+    --card: #1d2423;
+    --text: #e8eceb;
+    --muted: #a3afac;
+    --line: #35403d;
+    --accent: #7cc7c1;
+    --on-accent: #10201e;
+    --bad: #ffab96;
+    --bad-bg: #43231c;
+    --warn: #f1cb7c;
+    --warn-bg: #3b2f16;
+    --calm-bg: #203432;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+header,
+main,
+footer {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+}
+main {
+  min-height: 60vh;
+}
+main:focus {
+  outline: none;
+}
+footer {
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 650;
+  font-size: 18px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+nav button {
+  border: 0;
+  background: none;
+}
+nav button[aria-current="page"] {
+  background: var(--calm-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+h1 {
+  font-size: 26px;
+  margin: 12px 0 16px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 18px;
+  margin: 28px 0 8px;
+}
+p {
+  max-width: 68ch;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+button.danger {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type="text"],
+input[type="number"] {
+  background: var(--card);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row .grow {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.end {
+  justify-content: flex-end;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 14px;
+}
+.address {
+  font-family: ui-monospace, monospace;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+dl.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 0;
+}
+dl.facts dt {
+  color: var(--muted);
+}
+dl.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+ul.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+ul.list > li {
+  padding: 12px 16px;
+}
+ul.list > li + li {
+  border-top: 1px solid var(--line);
+}
+ul.list button.item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+}
+ul.list button.item:hover .address {
+  text-decoration: underline;
+}
+.badge {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--calm-bg);
+}
+.badge.suspicious,
+.badge.off {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.badge.unknown {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+.setting > div {
+  flex: 1 1 300px;
+}
+.setting p {
+  margin: 2px 0 0;
+}
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+}
+#toast:empty {
+  display: none;
+}
+dialog {
+  max-width: 460px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+dialog h2 {
+  margin-top: 4px;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  background: var(--card);
+  padding: 8px;
+}
