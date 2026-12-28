@@ -13,6 +13,7 @@ from .enums import (
 )
 from .explanations import Explanation, Fact, UngroundedExplanationError
 from .findings import Finding, IntelResult, Signal, Subject
+from .settings import Settings
 
 __all__ = [
     "ActionKind",
@@ -25,6 +26,7 @@ __all__ = [
     "IntelResult",
     "IntelStatus",
     "InvalidTransitionError",
+    "Settings",
     "Severity",
     "Signal",
     "Subject",
