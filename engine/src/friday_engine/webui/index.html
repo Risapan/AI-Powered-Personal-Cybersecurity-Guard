@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Friday</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <span class="brand"><img src="icon.svg" alt="" width="26" height="26" /> Friday</span>
+      <nav aria-label="Main">
+        <button data-view="overview">Overview</button>
+        <button data-view="history">History</button>
+        <button data-view="file">Check a file</button>
+        <button data-view="computer">This computer</button>
+        <button data-view="settings">Settings</button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      Friday looks for warning signs. No detection system can guarantee that something is safe, and
+      Friday doesn't replace your antivirus.
+    </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="row end">
+        <button id="confirm-no">Cancel</button>
+        <button id="confirm-yes" class="primary"></button>
+      </div>
+    </dialog>
+  </body>
+</html>

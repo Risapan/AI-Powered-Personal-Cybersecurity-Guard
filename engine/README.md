@@ -9,6 +9,16 @@ cd engine
 uv sync            # creates .venv and installs the dev tools from uv.lock
 ```
 
+## Commands
+
+```sh
+uv run friday ui               # start the local API and open the dashboard
+uv run friday check <address>  # check one address (exit code 1 if suspicious)
+uv run friday install-host     # let the Chrome extension talk to Friday
+```
+
+Set `FRIDAY_DATA_DIR` to keep the database somewhere else, for example while testing.
+
 ## Checks
 
 ```sh
