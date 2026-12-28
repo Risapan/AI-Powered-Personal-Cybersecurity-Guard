@@ -28,6 +28,9 @@ class Settings(Contract):
     # the user turns it on once a local model is running.
     ai_enabled: bool = False
     llm_endpoint: str = Field(default="http://127.0.0.1:11434", max_length=100)
+    llm_model: str = Field(
+        default="qwen3:8b", max_length=100, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+    )
     # Reputation lookups send data off the machine, so they need explicit consent (FR-T1).
     intel_enabled: bool = False
     retention_days: int = Field(default=DEFAULT_RETENTION_DAYS, ge=1, le=MAX_RETENTION_DAYS)

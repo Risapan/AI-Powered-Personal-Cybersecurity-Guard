@@ -82,6 +82,16 @@ class FindingStore:
         params.append(limit)
         return [parse_row(r) for r in self._db.read(sql, tuple(params))]
 
+    def latest_for(self, value_redacted: str, since: datetime) -> Finding | None:
+        """The newest finding for the same address since ``since``, if there is one."""
+        rows = self._db.read(
+            "SELECT * FROM findings WHERE created_at >= ? "
+            "AND json_extract(data, '$.subject.value_redacted') = ? "
+            "ORDER BY created_at DESC LIMIT 1",
+            (to_db(since), value_redacted),
+        )
+        return parse_row(rows[0]) if rows else None
+
     def count(self) -> int:
         return int(self._db.read("SELECT count(*) FROM findings")[0][0])
 
@@ -109,3 +119,4 @@ class FindingStore:
             if cur.rowcount == 0:
                 raise NotFoundError(f"no finding {finding_id}")
             audit.write(conn, audit.AuditEvent.FINDING_DELETED, finding_id=finding_id)
+        self._db.checkpoint()

@@ -27,6 +27,7 @@ class AuditEvent(StrEnum):
     RETENTION_PURGE = "retention_purge"
     ALL_DATA_DELETED = "all_data_deleted"
     ACTION_STATUS = "action_status"
+    SUPPRESSION_REMOVED = "suppression_removed"
 
 
 DetailKey = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]{0,31}$")]
