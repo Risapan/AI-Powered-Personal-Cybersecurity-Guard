@@ -26,7 +26,7 @@ cd extension && npm ci && cd ..   # TypeScript tools
 ./scripts/check.sh
 ```
 
-This runs the secret scan, then ruff (format and lint), mypy and pytest for the engine, then Prettier, ESLint, tsc and Vitest for the extension. Run it before opening a PR. CI will run the same checks.
+This runs the secret scan, then ruff (format and lint), mypy and pytest for the engine, then Prettier, ESLint, tsc and Vitest for the extension. Run it before opening a PR. CI runs the same checks, plus `./scripts/audit.sh`, which looks up known vulnerabilities in the dependencies.
 
 ## Branches (Git Flow)
 
