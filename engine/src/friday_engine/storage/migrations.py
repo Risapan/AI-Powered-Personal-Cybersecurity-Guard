@@ -47,6 +47,45 @@ MIGRATIONS: tuple[tuple[str, ...], ...] = (
         """,
         "CREATE INDEX audit_log_at ON audit_log (at)",
     ),
+    # 2: explanations, approvals, lookup cache, and what's needed to avoid repeat alerts
+    (
+        """
+        CREATE TABLE explanations (
+            finding_id TEXT PRIMARY KEY REFERENCES findings (id) ON DELETE CASCADE,
+            data       TEXT NOT NULL
+        ) STRICT
+        """,
+        """
+        CREATE TABLE action_requests (
+            id         TEXT PRIMARY KEY,
+            created_at TEXT NOT NULL,
+            data       TEXT NOT NULL
+        ) STRICT
+        """,
+        """
+        CREATE TABLE intel_cache (
+            provider   TEXT NOT NULL,
+            indicator  TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            data       TEXT NOT NULL,
+            PRIMARY KEY (provider, indicator)
+        ) STRICT
+        """,
+        """
+        CREATE TABLE suppressions (
+            host       TEXT PRIMARY KEY,
+            created_at TEXT NOT NULL,
+            reasons    TEXT NOT NULL
+        ) STRICT
+        """,
+        """
+        CREATE TABLE alerts (
+            seq  INTEGER PRIMARY KEY AUTOINCREMENT,
+            at   TEXT NOT NULL,
+            host TEXT NOT NULL
+        ) STRICT
+        """,
+    ),
 )
 
 LATEST_VERSION = len(MIGRATIONS)

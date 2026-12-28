@@ -8,6 +8,11 @@ Everything Friday remembers lives in one SQLite file on your machine. The code i
 |---|---|---|
 | `settings` | One row: your settings as JSON | With no row, the defaults apply |
 | `findings` | Each finding as validated JSON, plus a few copied columns for filtering | URLs are already redacted before they get here (no fragment, no query values) |
+| `explanations` | AI explanations | Deleted with their finding |
+| `action_requests` | What you were asked to approve, and what you chose | Follows the retention setting |
+| `intel_cache` | Reputation answers per domain | Expire after 5 minutes (failed), 6 hours (listed) or 24 hours (no record) |
+| `suppressions` | Sites you marked as fine, and for which reasons | Kept until you remove them in Settings |
+| `alerts` | Which site you were warned about and when | Kept for one day, to avoid repeats |
 | `audit_log` | What changed and when: settings, feedback, deletions, purges, action approvals | Ids, names and counts only. Never URLs or evidence |
 
 Passwords, cookies, session tokens, page text and browser data are never stored (FR-S4). The contracts reject unknown fields, so there's nowhere to put them.
@@ -18,6 +23,7 @@ Passwords, cookies, session tokens, page text and browser data are never stored 
 |---|---|---|
 | `ai_enabled` | `false` | Turn on once a local model is running |
 | `llm_endpoint` | `http://127.0.0.1:11434` | `http` to `localhost` or a loopback address, with a port and nothing else |
+| `llm_model` | `qwen3:8b` | The name of a model installed in Ollama |
 | `intel_enabled` | `false` | Reputation lookups need explicit consent |
 | `retention_days` | `30` | 1 to 365 |
 | `notifications_enabled` | `true` | |
@@ -39,8 +45,8 @@ Migrations are append-only. Once one has shipped it isn't edited; a new one is a
 ## Retention, export and delete-all
 
 - **Retention.** `purge_expired` deletes findings and audit entries older than `retention_days`. It runs at startup and once a day, and leaves one audit entry with the counts.
-- **Export.** `export_all` returns everything as one JSON document: settings, findings and the audit log. Every row is validated on the way out, so a corrupt row stops the export rather than producing a file that can't be read back.
-- **Delete all.** `delete_all` removes every finding and audit entry and resets settings to the defaults. It leaves exactly one audit entry saying it happened and how much was removed.
+- **Export.** `export_all` returns everything as one JSON document: settings, findings, explanations, sites marked as fine and the audit log. Every row is validated on the way out, so a corrupt row stops the export rather than producing a file that can't be read back.
+- **Delete all.** `delete_all` removes every row in every table and resets settings to the defaults. It leaves exactly one audit entry saying it happened and how much was removed.
 
 ## Errors
 

@@ -7,6 +7,9 @@ import friday_engine
 # adding it here too, so it shows up clearly in review.
 ALLOWED_RUNTIME_DEPENDENCIES = {
     "pydantic",  # strict schema validation for every message crossing a trust boundary
+    "fastapi",  # the local API the dashboard uses
+    "uvicorn",  # serves that API on 127.0.0.1
+    "publicsuffixlist",  # finds the registered domain, the only thing a lookup may send
 }
 
 
