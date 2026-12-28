@@ -3,8 +3,13 @@
 useDefault = true
 
 [allowlist]
-description = "Lock files only contain package integrity hashes"
+description = "Lock files only contain package integrity hashes; the manifest key is public"
 paths = [
   '''(^|/)package-lock\.json$''',
   '''(^|/)uv\.lock$''',
+]
+# How every 2048-bit RSA *public* key starts. extension/public/manifest.json has one, and
+# Chrome turns it into the extension's ID. Private keys start differently and are still caught.
+regexes = [
+  '''^"?MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA''',
 ]

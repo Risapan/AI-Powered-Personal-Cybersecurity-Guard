@@ -1,6 +1,6 @@
 # Friday: Roadmap
 
-This is the rough order I plan to build Friday in. The scope and requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
+This is the order Friday was built in. All four phases are part of 0.1.0. The scope and requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## Phases
 
@@ -8,15 +8,14 @@ This is the rough order I plan to build Friday in. The scope and requirements ar
 |---|---|---|
 | 1. Foundations | Architecture and threat model, tooling, data schemas, SQLite storage, URL checks, risk scoring | Everything is covered by tests |
 | 2. Browser + local AI | Chrome extension (Manifest V3) talking to the local engine; explanations from Ollama | URL checks work end to end, and still work with the AI turned off |
-| 3. Desktop app + intel | Dashboard, history, notifications, optional reputation lookups, checking a file you pick | You can review findings and change settings in the app |
+| 3. Dashboard + intel | Dashboard, history, notifications, optional reputation lookups, checking a file you pick | You can review findings and change settings in the dashboard |
 | 4. Hardening + release | Extension permission review, read-only system views, security checklist, incident reports, CI, docs | Release candidate passes the acceptance criteria |
 
 ## Planned layout
 
 ```
-engine/      Python: detection, risk scoring, storage, intel and LLM adapters, local API
+engine/      Python: detection, risk scoring, storage, intel and LLM adapters, local API, dashboard
 extension/   TypeScript: Chrome extension
-desktop/     Desktop app (Tauri + React + TypeScript)
 docs/        Requirements, architecture, threat model, privacy notes
 ```
 
@@ -25,7 +24,7 @@ docs/        Requirements, architecture, threat model, privacy notes
 | | Decision | Choice |
 |---|---|---|
 | D1 | License | Apache-2.0 |
-| D2 | Desktop shell | Tauri is the plan. It needs a Rust toolchain, which isn't installed yet. The fallback is a local web UI served by the engine |
+| D2 | Desktop shell | A local web UI served by the engine. Tauri was the first plan, but it needs a Rust toolchain and would add a second build for the same screens |
 | D3 | Git workflow | Git Flow (see below) |
 | D4 | Push automation | Not set up yet. Pushes are done by hand for now |
 
@@ -59,10 +58,20 @@ Rules:
 | FRI-5 | Extension tooling (TypeScript, ESLint, Prettier, Vitest) |
 | FRI-6 | Repo hygiene: editorconfig, secret scanning, check script, contributing guide |
 | FRI-7 | Core data contracts (findings, signals, intel, explanations, actions) |
+| FRI-8 | Local SQLite storage: migrations, settings, finding history, audit log, retention, export, delete-all |
+| FRI-9 | URL normalization and baseline URL rules |
+| FRI-10 | Risk scoring |
+| FRI-11 | Optional reputation lookups (Quad9), and storage for lookups, approvals and alerts |
+| FRI-12 | The full check, from rules to stored result, with alert limits |
+| FRI-13 | Native messaging host |
+| FRI-14 | Chrome extension |
+| FRI-15 | Optional AI explanations (Ollama) |
+| FRI-16 | Approvals, file checks, device checklist and reports |
+| FRI-17 | Local API, dashboard and command line |
+| FRI-18 | CI, dependency audits, and docs for 0.1.0 |
 
 New tasks are added here as they start.
 
 ## Known risks
 
-- Rust isn't installed, and Tauri depends on it (see D2).
 - Python 3.15 is very new, so some packages might not ship wheels for it yet. If that becomes a problem, I'll pin versions or drop to 3.12/3.13.

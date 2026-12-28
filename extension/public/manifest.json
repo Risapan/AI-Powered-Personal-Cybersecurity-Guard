@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Friday",
+  "version": "0.1.0",
+  "description": "Checks the address of the page you're on with Friday, on your own computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw2nqsGsu/UrxPKrcaZtLlT5Zlv4zNXkZvOuvqjgzEey838w3L1ou46Yrxdl5ey+BdOXBHnqWTb6EYV+15sNLkTBT2zO4MrRWrUJV0Fr7UrzZMZ7mOGhKOsavucd7Y3P/TUGPyI0KEbL8Rrj8hpTM7z/vwdjkdRCQwdbApj6Bc5AD7nKAq7mazFQR00UbpyN32qY8oYj3u4ieJ1QgPGNO+FrmoyVo44xYRDXup4lSI6dYjnqbHW2H8iFVjCx7A33gqsRhIG/vyFlTqoiK36Lv5jXIOWESxE4TxnO25uhopKHTwW/HRlo/l2Xm+3SSALQakrVsJLbFGXMrpBnZwizNGQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": ["tabs", "nativeMessaging", "notifications"],
+  "incognito": "not_allowed",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Friday", "default_popup": "popup.html" },
+  "icons": { "128": "icon.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"
+  }
+}
