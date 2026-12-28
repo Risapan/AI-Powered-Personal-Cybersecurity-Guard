@@ -43,7 +43,9 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]  # assert is fine in tests
+"tests/**" = ["S101", "RUF001", "RUF003"]  # assert is fine in tests; look-alike fixtures are on purpose
+# The homograph rules have to spell out look-alike letters.
+"src/friday_engine/detection/*.py" = ["RUF001", "RUF002"]
 
 # ---------- mypy ----------
 [tool.mypy]
