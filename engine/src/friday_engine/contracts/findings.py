@@ -49,6 +49,7 @@ class Subject(Contract):
     kind: SubjectKind
     value_redacted: Annotated[str, StringConstraints(min_length=1, max_length=4096)]
     host: Annotated[str, StringConstraints(min_length=1, max_length=253)] | None = None
+    sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")] | None = None
 
     @model_validator(mode="after")
     def _no_fragment(self) -> Self:
@@ -56,6 +57,10 @@ class Subject(Contract):
         # up here, something upstream is broken, so refuse rather than store it.
         if self.kind is SubjectKind.URL and "#" in self.value_redacted:
             raise ValueError("URL subjects must not contain a fragment")
+        if self.kind is SubjectKind.FILE and self.host is not None:
+            raise ValueError("a file has no host")
+        if self.kind is SubjectKind.URL and self.sha256 is not None:
+            raise ValueError("a URL has no file hash")
         return self
 
 

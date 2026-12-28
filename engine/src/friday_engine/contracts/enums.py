@@ -14,9 +14,9 @@ class Verdict(StrEnum):
     can't prove either, so Friday never claims them (FR-R2).
     """
 
-    NOT_DETECTED = "not_detected"  # checks ran, nothing found. Not the same as "safe"
+    NOT_DETECTED = "not_detected"  # checks ran, nothing worth a warning. Not the same as "safe"
     UNKNOWN = "unknown"  # couldn't decide: bad input, lookup failed, etc.
-    SUSPICIOUS = "suspicious"  # at least one signal, worth the user's attention
+    SUSPICIOUS = "suspicious"  # enough evidence to be worth the user's attention
 
 
 class Severity(StrEnum):
@@ -38,6 +38,7 @@ class Confidence(StrEnum):
 
 class SubjectKind(StrEnum):
     URL = "url"
+    FILE = "file"  # a file the user picked, by name, type and hash. Never its contents
 
 
 class IntelStatus(StrEnum):

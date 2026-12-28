@@ -7,18 +7,23 @@ them later. None of these rules can say a URL is safe or malicious. They only
 point out things worth a second look.
 """
 
+import ipaddress
 import unicodedata
 from collections.abc import Callable
 
 from ..contracts import Signal
 from .url import HostKind, NormalizedUrl
 
-RULE_VERSION = "1.0.0"
+RULE_VERSION = "1.1.0"
 
 # Thresholds, kept together so they're easy to review and tune.
 MAX_LABELS = 5  # a.b.c.example.co.uk has 6 and fires
 LONG_URL = 200
 COMMON_ALT_PORTS = frozenset({8080, 8443})
+
+_HOME_NETWORKS = tuple(
+    ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7")
+)
 
 # Scripts that are commonly used to imitate Latin letters. Mixing Latin with
 # these inside one label is what IDN homograph attacks look like (T4).
@@ -61,10 +66,18 @@ def _signal(
 def ip_literal_host(url: NormalizedUrl) -> Signal | None:
     if url.host_kind is HostKind.DOMAIN:
         return None
+    # Routers, printers and local dev servers are normally opened by IP, so an address
+    # that only exists on the user's own network is a much weaker sign.
+    ip = ipaddress.ip_address(url.host)
+    local = (
+        ip.is_loopback
+        or ip.is_link_local
+        or any(ip in net for net in _HOME_NETWORKS if net.version == ip.version)
+    )
     return _signal(
         "url.ip_literal_host",
         "The address is a raw IP instead of a domain name",
-        0.4,
+        0.1 if local else 0.4,
         host=url.host,
         ip_version=4 if url.host_kind is HostKind.IPV4 else 6,
     )
