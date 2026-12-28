@@ -25,7 +25,7 @@ Every example on this page is checked by `engine/tests/test_schema_docs.py`, so 
 
 ## Finding
 
-The result of checking one URL. These rules hold for every finding:
+The result of checking one URL or file. A file's subject has `kind: "file"`, its name, and its `sha256`. These rules hold for every finding:
 
 - `suspicious` needs at least one signal or an intel hit, and a severity other than `none`.
 - `not_detected` must have severity `none`, and can't sit alongside an intel hit.
@@ -44,7 +44,7 @@ The result of checking one URL. These rules hold for every finding:
     "host": "192.0.2.10"
   },
   "verdict": "suspicious",
-  "severity": "medium",
+  "severity": "low",
   "confidence": "low",
   "signals": [
     {
@@ -52,33 +52,33 @@ The result of checking one URL. These rules hold for every finding:
       "title": "The address is a raw IP instead of a domain name",
       "evidence": { "host": "192.0.2.10" },
       "weight": 0.4,
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     }
   ],
   "intel": [{ "provider": "example_feed", "status": "disabled" }],
   "limitations": ["Only the URL was checked, not the page content."],
-  "rule_set_version": "0.1.0",
+  "rule_set_version": "1.1.0",
   "user_feedback": "none"
 }
 ```
 
 In `value_redacted`, the query string keeps parameter **names** only (`?user`), not their values.
 
-A URL that couldn't be parsed produces `unknown`, not an error and not `not_detected`:
+A URL that couldn't be parsed produces `unknown`, not an error and not `not_detected`. It can't be redacted reliably either, so none of it is kept:
 
 <!-- example: Finding -->
 ```json
 {
   "id": "0b8e7c55-1a2f-4c3d-8e9f-a1b2c3d4e5f6",
   "created_at": "2026-11-26T09:16:40+05:30",
-  "subject": { "kind": "url", "value_redacted": "http://[::1" },
+  "subject": { "kind": "url", "value_redacted": "(unreadable address)" },
   "verdict": "unknown",
   "severity": "none",
   "confidence": "low",
   "signals": [],
   "intel": [],
-  "limitations": ["The URL could not be parsed, so no checks ran."],
-  "rule_set_version": "0.1.0"
+  "limitations": ["The address could not be read, so no checks ran."],
+  "rule_set_version": "1.1.0"
 }
 ```
 
